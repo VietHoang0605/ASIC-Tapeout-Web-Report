@@ -1,10 +1,10 @@
-# Ignore Web Report local source (deployed directly on Vercel)
-Web_Report/
+# Ignore root index redirect
 /index.html
 
-# Ignore Video recordings
+# Ignore Video recordings (allow small web-optimized media in Web_Report)
 *.mkv
 *.mp4
+!Web_Report/media/*.mp4
 *.avi
 *.mov
 *.wmv

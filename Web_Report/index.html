@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASIC-Tapeout-Web-Report · Báo Cáo Thực Chiến RTL to GDSII (SkyWater 130nm)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        ignoreHtmlClass: 'mermaid|mermaid-box|language-mermaid'
+      },
+      startup: { typeset: false }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'default',
+        themeVariables: {
+          darkMode: false,
+          background: '#FFFFFF',
+          primaryColor: '#EEF4FF',
+          primaryBorderColor: '#1D4ED8',
+          primaryTextColor: '#0C1222',
+          lineColor: '#1D4ED8',
+          secondaryColor: '#F6F8FA',
+          tertiaryColor: '#EDF1F5',
+          clusterBkg: '#F6F8FA',
+          clusterBorder: '#C2CBD6',
+          titleColor: '#0C1222',
+          edgeLabelBackground: '#FFFFFF',
+          nodeTextColor: '#0C1222',
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+          fontSize: '14px'
+        },
+        flowchart: {
+          curve: 'basis',
+          htmlLabels: true,
+          useMaxWidth: true
+        }
+      });
+    }
+  </script>
+
+  <!-- PDF.js for Embedded Lab Manuals (Lab 0 - Lab 3) -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="read-progress-bar" aria-hidden="true"></div>
+
+  <header class="top-nav" id="top-nav">
+    <div class="top-nav-inner">
+      <a href="#buoi-04" class="nav-wordmark" onclick="TapeoutApp.switchSession('buoi-04', false); TapeoutApp.scrollToTop(); return false;">ASIC-Tapeout-Web-Report</a>
+
+      <div class="nav-utilities">
+        <span class="nav-date" id="nav-scope-tag">SkyWater 130nm · OpenROAD</span>
+      </div>
+    </div>
+
+    <div class="top-nav-tabs-bar">
+      <nav class="session-tabs-container" id="session-tabs-nav" role="tablist" aria-label="Điều hướng buổi học ASIC Tapeout">
+        <!-- Injected dynamically by app.js -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="broadsheet-header report-hero intro-cover" id="report-intro" aria-label="Giới thiệu tổng quan khóa học ASIC Tapeout">
+      <div class="intro-split">
+        <div class="intro-copy">
+          <p class="intro-eyebrow" id="intro-eyebrow">BÁO CÁO THỰC CHIẾN VI MẠCH SỐ · RTL TO GDSII</p>
+          <h1 class="main-title">ASIC-Tapeout-Web-Report</h1>
+          <p class="intro-lead" id="active-session-meta">
+            Hành trình thực chiến Physical Design từ mã nguồn RTL đến bản vẽ GDSII trên tiến trình SkyWater 130nm (sky130_fd_sc_hd) và nền tảng EDA CTW SEMI (Yosys, OpenROAD 72-step .odb, CVC64 Post-Layout SDF, GTKWave Picosecond).
+          </p>
+          <p class="intro-credit-line">
+            Hướng dẫn: <strong>Huỳnh Quang Huy</strong> (CTW SEMI / SILK-FPGA) · Thực hiện: <strong>Trương Công Việt Hoàng</strong>
+          </p>
+          <div class="intro-actions">
+            <button type="button" class="intro-btn-primary" id="btn-start-reading" onclick="TapeoutApp.scrollToWorkspace()">Bắt đầu đọc báo cáo ↓</button>
+            <button type="button" class="intro-btn-secondary" id="btn-open-lab-pdf" onclick="TapeoutApp.openLabGuide()">Mở tài liệu Lab PDF →</button>
+          </div>
+        </div>
+
+        <figure class="intro-visual-frame">
+          <img src="images/hero_light_2_wafer.png" alt="Phiến tinh thể silicon wafer và bare die ánh xanh cobalt trong khay gốm trắng phòng sạch" />
+          <figcaption class="intro-visual-caption">
+            <span>Cleanroom Silicon Wafer · Sky130</span>
+            <span id="intro-caption-spec">72-Step .odb · CVC64 SDF · 248.596 ns</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="kpi-deck" id="master-kpi-deck" aria-label="Chỉ số nổi bật"></div>
+    </section>
+
+    <div class="editorial-workspace" id="editorial-workspace">
+      <aside class="master-toc-card docs-sidebar" id="master-toc-container" aria-label="Danh mục chuyên đề buổi học">
+        <div class="sidebar-sticky">
+          <div class="sidebar-search-box">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="quick-search-input" placeholder="Tìm trong buổi học [/]..." autocomplete="off" oninput="TapeoutApp.searchContent(this.value)" />
+            <button type="button" id="search-clear-btn" onclick="TapeoutApp.clearSearch()" aria-label="Xóa tìm kiếm">&times;</button>
+          </div>
+
+          <div class="master-toc-header">
+            <h2 class="master-toc-title" id="master-toc-title">Chuyên đề buổi học</h2>
+          </div>
+          <div class="master-toc-content" id="master-toc-list"></div>
+
+          <div class="sidebar-downloads-section" id="sidebar-downloads-wrap">
+            <div class="sidebar-downloads-heading">Tài nguyên đính kèm</div>
+            <div class="sidebar-downloads-list" id="sidebar-downloads-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="session-content-stream" class="reading-stream docs-main">
+        <!-- Injected dynamically by app.js -->
+      </div>
+
+      <aside class="docs-outline" id="article-outline-container" aria-label="Mục lục bài viết">
+        <div class="outline-sticky">
+          <div class="outline-heading">Mục lục bài viết</div>
+          <ul class="outline-list" id="article-outline-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="report-final-footer">
+      <div class="footer-info">
+        <p class="footer-signoff-text">ASIC-Tapeout-Web-Report · Thực chiến Physical Design RTL-to-GDSII trên tiến trình SkyWater 130nm · Hướng dẫn: Huỳnh Quang Huy (CTW SEMI) · Thực hiện: Trương Công Việt Hoàng</p>
+      </div>
+      <button type="button" class="btn-back-to-top" onclick="TapeoutApp.scrollToTop()">↑ Lên đầu trang</button>
+    </footer>
+  </main>
+
+  <aside class="floating-dock" aria-label="Điều khiển nhanh">
+    <button type="button" class="dock-btn" onclick="TapeoutApp.scrollToTop()" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+    <button type="button" class="dock-btn" onclick="TapeoutApp.openQuickTOC()" title="Mục lục chuyên đề" aria-label="Mở Mục lục chuyên đề">≡</button>
+  </aside>
+
+  <div id="quick-toc-modal" class="quick-toc-modal" onclick="TapeoutApp.closeQuickTOC(event)">
+    <div class="quick-toc-drawer" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Mục lục chuyên đề">
+      <div class="drawer-header">
+        <div class="drawer-title">Mục lục buổi học</div>
+        <button type="button" class="drawer-close-btn" onclick="TapeoutApp.closeQuickTOC()" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="drawer-body" id="quick-toc-drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="img-lightbox">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng">&times;</button>
+    <img id="lightbox-img-element" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Phóng to sơ đồ" />
+    <div class="lightbox-hint">Cuộn chuột: Phóng to / Thu nhỏ · Kéo chuột: Di chuyển sơ đồ · ESC: Đóng</div>
+  </div>
+
+  <script src="report_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
