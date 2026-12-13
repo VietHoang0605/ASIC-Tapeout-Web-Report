@@ -22,12 +22,15 @@ Không dừng ở lý thuyết sách vở hay chạy tool kiểu "hộp đen", k
 
 ---
 
-## 🗺️ Lộ trình 5 Buổi (Lab 0 – Lab 3)
+## 🗺️ Lộ trình 8 Buổi (Lab 0 – Lab 4)
 
 * **Buổi 01 · [`Buoi_1/`](./Buoi_1) — Nhập môn RTL-to-GDSII & Floorplanning:** Mô phỏng kiểm thử Front-End, vận hành dây chuyền PnR và bắt bệnh tràn mật độ bố trí vật lý (`counter.v`, Lab 0).
 * **Buổi 02 · [`buoi_2/`](./buoi_2) — Logic Synthesis & Standard Cells:** Giải mã cỗ máy ánh xạ công nghệ, đọc hiểu tệp Liberty (`.lib`) và thực nghiệm chiến lược tổng hợp trên mạch số (RCA 8-bit, Lab 1).
 * **Buổi 03 · [`buoi_3/`](./buoi_3) — Static Timing Analysis (STA) & Timing Closure:** Thiết lập khế ước thời gian SDC, phân tích đa góc PVT và bứt phá giới hạn tần số bằng cải tiến kiến trúc RTL (`mult.v`, Lab 2).
 * **Buổi 04 & 05 · [`buoi_4+5/`](./buoi_4+5) — Physical Design, ODB & Post-Layout Signoff:** Giải phẫu 72+ bước PnR trên **CPU 8-bit** (`tt_um_dvxf_dj8`) và chip đo thời gian tinh **TinyTDC** — từ xử lý nghẽn định tuyến đến mô phỏng Gate-Level sau đi dây (CVC64 + GTKWave, Lab 3).
+* **Buổi 06 · [`buoi_6/`](./buoi_6) — Thiết kế Standard Cell & Custom Layout CMOS:** Quy trình quang khắc CMOS N-Well 7 bước, 4 nhóm Design Rules trên Sky130A (`2.72 µm`, `L = 0.15 µm`) và thực hành vẽ Inverter sạch DRC + PEX + LVS + `ngspice` trên Magic VLSI.
+* **Buổi 07 · [`buoi_7/`](./buoi_7) — Hard Macro, Lưới nguồn PDN & Phân cấp 2 Macro:** Tích hợp SRAM `sram22_256x8m8w1` (DSE 8 hướng, giải mã lỗi `PSM-0069` với `floorplan_check.py`, quán quân `S @ (15, 20)` `43.78 MHz`), tự đúc Hard Macro `cpu_core` và ghép Top 2 Hard Macro sạch Signoff `0/0/0/0` (`33.43 MHz`, Lab 4).
+* **Buổi 08 · [`buoi_8/`](./buoi_8) — Low Power Design (Clock Gating & Operand Isolation):** Phân tích công suất động/tĩnh, giải phẫu cell ICG `sky130_fd_sc_hd__dlclkp_1` chống glitch và kiểm chứng khối MAC 8 lane (`V0/V1/V2`) bằng Gate-Level VCD (`−43.1%` tổng công suất).
 
 ---
 
@@ -47,4 +50,4 @@ Truy cập trực tiếp bản web tương tác tại **[https://asic-tapeout-we
 git clone https://github.com/VietHoang0605/ASIC-Tapeout-Web-Report.git
 cd ASIC-Tapeout-Web-Report
 ```
-Kho lưu trữ bao gồm toàn bộ tài liệu Markdown, slide bài giảng (`.pptx`), đề Lab (`.pdf`), mã nguồn RTL/SDC, báo cáo timing, ảnh minh chứng thực hành từ [`Buoi_1/`](./Buoi_1) đến [`buoi_4+5/`](./buoi_4+5), cùng tài liệu hướng dẫn môi trường [`CTW_SEMI_Huong_dan_chay.docx`](./CTW_SEMI_Huong_dan_chay.docx) *(các video ghi hình dung lượng lớn được lược bỏ để tối ưu kho lưu trữ)*.
+Kho lưu trữ bao gồm toàn bộ tài liệu Markdown, slide bài giảng (`.pptx`), đề Lab (`.pdf`), mã nguồn RTL/SDC/Python/TCL, báo cáo timing/signoff, ảnh minh chứng thực hành từ [`Buoi_1/`](./Buoi_1) đến [`buoi_8/`](./buoi_8), cùng tài liệu hướng dẫn môi trường [`CTW_SEMI_Huong_dan_chay.docx`](./CTW_SEMI_Huong_dan_chay.docx) *(các video ghi hình dung lượng lớn được lược bỏ để tối ưu kho lưu trữ)*.
