@@ -43,8 +43,8 @@ Không dừng ở lý thuyết sách vở hay chạy tool kiểu "hộp đen", k
   * Tài liệu: [Giáo trình Standard Cell](./buoi_6/docs/Giao_Trinh_Standard_Cell_Buoi_6.md) · [Cẩm nang Magic DRC & SPICE](./buoi_6/docs/Cam_Nang_Magic_DRC_SPICE_Buoi_6.md)
 * **Buổi 07 · [`buoi_7/`](./buoi_7) — Thiết kế Vật lý với Hard Macro, Lưới Nguồn PDN & Phân Cấp 2 Macro (`Lab 4`):**
   * Giải phẫu bộ 5 tệp Hard Macro (`sram22_256x8m8w1`), lưới nguồn `met1..met5`, hệ 8 hướng đặt & lỗi hở nguồn `PSM-0069` với `floorplan_check.py`.
-  * **Thí nghiệm 1 (1 Hard Macro `u_sram`):** DSE 4 hướng mặt thoáng `{S, FS, W, FE}` sạch Signoff — quán quân **`S @ (15, 20)`** (`WL = 26,593 µm`, $f_{\max}(\text{max\_ss}) = 43.78\text{ MHz}$).
-  * **Thí nghiệm 2 (Phân cấp 2 Hard Macro):** Đúc sạch Hard Macro `cpu_core` (`138.42 × 149.14 µm`, `Setup = +0.653 ns`, `0` lỗi 9 góc PVT) và tích hợp hệ Top `u_sram (15, 20, W)` + `u_cpu_core (285, 57, N)` trên Die `600 × 360 µm` (`WL = 8,751 µm`, $f_{\max}(\text{max\_ss}) = 33.43\text{ MHz}$, `IR Drop = 0.069 mV`, nối nguồn `met5 m=1 → via4 → PIN met4`, `0/0/0/0` Signoff).
+  * **Thí nghiệm 1 (1 Hard Macro `u_sram`):** DSE 4 hướng mặt thoáng `{S, FS, W, FE}` sạch Signoff — quán quân **`S @ (15, 20)`** (`WL = 26,593 µm`, **`f_max = 43.78 MHz`** tại `max_ss`).
+  * **Thí nghiệm 2 (Phân cấp 2 Hard Macro):** Đúc sạch Hard Macro `cpu_core` (`138.42 × 149.14 µm`, `Setup = +0.653 ns`, `0` lỗi 9 góc PVT) và tích hợp hệ Top `u_sram (15, 20, W)` + `u_cpu_core (285, 57, N)` trên Die `600 × 360 µm` (`WL = 8,751 µm`, **`f_max = 33.43 MHz`** tại `max_ss`, `IR Drop = 0.069 mV`, nối nguồn `met5 m=1 → via4 → PIN met4`, `0/0/0/0` Signoff).
   * Tài liệu: [Giáo trình Hard Macro & PDN](./buoi_7/docs/Giao_Trinh_Hard_Macro_PDN_Buoi_7.md) · [Hướng dẫn Lab 4](./buoi_7/docs/Huong_Dan_Thuc_Hanh_Lab_4.md) · [**Báo cáo thực chiến Lab 4 (12 Chặng tư duy · 17 Câu hỏi mở)**](./buoi_7/docs/Bao_Cao_Tong_Hop_Hard_Macro_Lab_4.md)
 * **Buổi 08 · [`buoi_8/`](./buoi_8) — Low Power Design (Clock Gating & Operand Isolation):**
   * So sánh Mux hồi tiếp vs Clock Gating, giải phẫu cấu trúc `NOT + Latch + AND` bên trong cell ICG `sky130_fd_sc_hd__dlclkp_1` chống glitch, phân tích khối **MAC 8 lane (`V0 / V1 / V2`)** đối chiếu Vectorless vs Gate-Level VCD: giảm **`−43.1%`** tổng công suất (`3.77 mW → 2.14 mW`), **`−37.5%`** Sequential và **`−61.8%`** Combinational.
@@ -57,7 +57,7 @@ Không dừng ở lý thuyết sách vở hay chạy tool kiểu "hộp đen", k
 | Thí nghiệm 1: 1 Hard Macro `u_sram` — Quán quân `S @ (15, 20)` | Thí nghiệm 2: Phân cấp 2 Hard Macro `u_sram (W)` + `u_cpu_core (N)` |
 | :---: | :---: |
 | <img src="./buoi_7/docs/images/s_15_20_full_layout_openroad_raw.png" alt="Lab 4 Experiment 1 OpenROAD Layout S_15_20" width="420" /> | <img src="./buoi_7/docs/images/hier_2macro_full_layout_openroad.jpg" alt="Lab 4 Experiment 2 OpenROAD Layout 2 Hard Macros" width="420" /> |
-| Die `360 × 360 µm` · `WL = 26,593 µm` · **$f_{\max} = 43.78\text{ MHz}$** (`max_ss`) · `0` DRC / LVS / Antenna | Die `600 × 360 µm` · `WL = 8,751 µm` · **$f_{\max} = 33.43\text{ MHz}$** (`max_ss`) · `IR = 0.069 mV` · `0` DRC / LVS / Antenna |
+| Die `360 × 360 µm` · `WL = 26,593 µm` · **`f_max = 43.78 MHz`** (`max_ss`) · `0` DRC / LVS / Antenna | Die `600 × 360 µm` · `WL = 8,751 µm` · **`f_max = 33.43 MHz`** (`max_ss`) · `IR = 0.069 mV` · `0` DRC / LVS / Antenna |
 
 ---
 
@@ -80,7 +80,7 @@ Không dừng ở lý thuyết sách vở hay chạy tool kiểu "hộp đen", k
 Truy cập trực tiếp bản web tương tác tại **[https://asic-tapeout-web-report.vercel.app](https://asic-tapeout-web-report.vercel.app)**:
 
 * **3 góc nhìn trong 1 trang (đủ Buổi 01 – Buổi 08):** *Giáo trình Lý thuyết* · *Hướng dẫn Thực hành Lab (PDF nhúng trực tiếp)* · *Báo cáo Thực chiến Học viên*.
-* **Soi chi tiết bản vẽ Silicon & Video 1080p60:** Tích hợp **Lightbox phóng đại $0.4\times - 6.0\times$** cho toàn bộ sơ đồ kiến trúc, layout thật OpenROAD, ảnh CTW SEMI, giản đồ xung GTKWave và **video hoạt ảnh 8 hướng Hard Macro 1080p60** phát trực tiếp trên trình duyệt.
+* **Soi chi tiết bản vẽ Silicon & Video 1080p60:** Tích hợp **Lightbox phóng đại `0.4× – 6.0×`** cho toàn bộ sơ đồ kiến trúc, layout thật OpenROAD, ảnh CTW SEMI, giản đồ xung GTKWave và **video hoạt ảnh 8 hướng Hard Macro 1080p60** phát trực tiếp trên trình duyệt.
 * **Tra cứu kỹ thuật tức thì:** Tìm kiếm nhanh toàn văn theo hiện tượng vật lý, mã lỗi EDA (`DPL-0036`, `PSM-0069`) hoặc kịch bản lệnh (`Verilog`, `SDC`, `TCL`, `Python`).
 
 ---
