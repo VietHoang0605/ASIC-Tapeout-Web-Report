@@ -983,7 +983,14 @@ const TapeoutApp = (function () {
     svgStage.innerHTML = '';
 
     const clonedSvg = svgElement.cloneNode(true);
-    clonedSvg.removeAttribute('id');
+    const oldId = svgElement.getAttribute('id');
+    const lbSvgId = 'lightbox-mermaid-svg';
+    clonedSvg.setAttribute('id', lbSvgId);
+    if (oldId) {
+      clonedSvg.querySelectorAll('style').forEach((stEl) => {
+        stEl.textContent = stEl.textContent.replaceAll(`#${oldId}`, `#${lbSvgId}`);
+      });
+    }
     clonedSvg.style.maxWidth = 'none';
     clonedSvg.style.maxHeight = 'none';
     clonedSvg.style.backgroundColor = '#ffffff';
