@@ -956,8 +956,13 @@ const TapeoutApp = (function () {
 
   function updateLightboxTransform() {
     const img = document.getElementById('lightbox-img-element');
-    if (img) {
-      img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${lightboxScale})`;
+    const svgStage = document.getElementById('lightbox-svg-stage');
+    const t = `translate(${translateX}px, ${translateY}px) scale(${lightboxScale})`;
+    if (img && img.style.display !== 'none') {
+      img.style.transform = t;
+    }
+    if (svgStage && svgStage.style.display !== 'none') {
+      svgStage.style.transform = t;
     }
   }
 
@@ -971,24 +976,32 @@ const TapeoutApp = (function () {
   function openSvgLightbox(svgElement) {
     const lightbox = document.getElementById('img-lightbox');
     const lightboxImg = document.getElementById('lightbox-img-element');
-    if (!lightbox || !lightboxImg) return;
+    const svgStage = document.getElementById('lightbox-svg-stage');
+    if (!lightbox || !svgStage) return;
+
+    if (lightboxImg) lightboxImg.style.display = 'none';
+    svgStage.innerHTML = '';
 
     const clonedSvg = svgElement.cloneNode(true);
-    if (!clonedSvg.getAttribute('xmlns')) {
-      clonedSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    }
+    clonedSvg.removeAttribute('id');
+    clonedSvg.style.maxWidth = 'none';
+    clonedSvg.style.maxHeight = 'none';
     clonedSvg.style.backgroundColor = '#ffffff';
-    const svgData = new XMLSerializer().serializeToString(clonedSvg);
-    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const url = (window.URL || window.webkitURL || window).createObjectURL(svgBlob);
 
-    lightboxImg.style.background = '#ffffff';
-    lightboxImg.style.padding = '18px';
     const rect = svgElement.getBoundingClientRect();
-    const isPortrait = rect.height > rect.width * 1.15;
-    lightboxImg.style.width = isPortrait ? 'auto' : '88vw';
-    lightboxImg.style.height = isPortrait ? '82vh' : 'auto';
-    lightboxImg.src = url;
+    const vb = svgElement.viewBox && svgElement.viewBox.baseVal;
+    const natW = (vb && vb.width > 0) ? vb.width : (rect.width || 800);
+    const natH = (vb && vb.height > 0) ? vb.height : (rect.height || 450);
+    const maxW = Math.floor(window.innerWidth * 0.86);
+    const maxH = Math.floor(window.innerHeight * 0.80);
+    const fitScale = Math.min(maxW / natW, maxH / natH, 2.2);
+    clonedSvg.setAttribute('width', String(Math.round(natW * fitScale)));
+    clonedSvg.setAttribute('height', String(Math.round(natH * fitScale)));
+
+    svgStage.appendChild(clonedSvg);
+    svgStage.style.display = 'flex';
+    svgStage.style.cursor = 'grab';
+
     resetLightbox();
     lightbox.classList.add('active');
   }
@@ -996,12 +1009,18 @@ const TapeoutApp = (function () {
   function setupLightboxEvents() {
     const lightbox = document.getElementById('img-lightbox');
     const lightboxImg = document.getElementById('lightbox-img-element');
+    const svgStage = document.getElementById('lightbox-svg-stage');
     const closeBtn = document.getElementById('lightbox-close');
 
     document.addEventListener('click', (e) => {
       const target = e.target;
       if (target.tagName === 'IMG' && (target.classList.contains('responsive-diagram-img') || target.closest('.figure-plate'))) {
         if (lightbox && lightboxImg) {
+          if (svgStage) {
+            svgStage.style.display = 'none';
+            svgStage.innerHTML = '';
+          }
+          lightboxImg.style.display = 'block';
           const isDarkPlate = !!target.closest('.figure-plate-dark');
           const srcLower = (target.getAttribute('src') || '').toLowerCase();
           lightboxImg.style.background = isDarkPlate ? '#0F172A' : '#FFFFFF';
@@ -1012,6 +1031,13 @@ const TapeoutApp = (function () {
           resetLightbox();
           lightbox.classList.add('active');
         }
+        return;
+      }
+
+      const mermaidEl = target.closest ? target.closest('.mermaid, .mermaid-box') : null;
+      if (mermaidEl && !lightbox.contains(mermaidEl)) {
+        const svg = mermaidEl.querySelector('svg');
+        if (svg) openSvgLightbox(svg);
       }
     });
 
@@ -1022,7 +1048,7 @@ const TapeoutApp = (function () {
       });
     }
 
-    if (lightbox && lightboxImg) {
+    if (lightbox && (lightboxImg || svgStage)) {
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) {
           lightbox.classList.remove('active');
@@ -1037,13 +1063,16 @@ const TapeoutApp = (function () {
         updateLightboxTransform();
       }, { passive: false });
 
-      lightboxImg.addEventListener('mousedown', (e) => {
-        if (e.button !== 0) return;
-        isDragging = true;
-        startX = e.clientX - translateX;
-        startY = e.clientY - translateY;
-        lightboxImg.style.cursor = 'grabbing';
-        e.preventDefault();
+      [lightboxImg, svgStage].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          isDragging = true;
+          startX = e.clientX - translateX;
+          startY = e.clientY - translateY;
+          el.style.cursor = 'grabbing';
+          e.preventDefault();
+        });
       });
 
       window.addEventListener('mousemove', (e) => {
@@ -1056,7 +1085,8 @@ const TapeoutApp = (function () {
       window.addEventListener('mouseup', () => {
         if (isDragging) {
           isDragging = false;
-          lightboxImg.style.cursor = 'grab';
+          if (lightboxImg) lightboxImg.style.cursor = 'grab';
+          if (svgStage) svgStage.style.cursor = 'grab';
         }
       });
     }

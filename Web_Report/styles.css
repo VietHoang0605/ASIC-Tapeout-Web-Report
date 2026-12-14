@@ -1095,6 +1095,16 @@ blockquote {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
+  overflow-x: auto;
+  cursor: zoom-in;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.mermaid:hover {
+  border-color: #93C5FD;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.08);
+}
+  border-radius: 8px;
   text-align: center;
   overflow-x: auto;
   cursor: zoom-in;
@@ -1623,13 +1633,31 @@ pre code {
   display: flex;
 }
 
-#lightbox-img-element {
+#lightbox-img-element,
+#lightbox-svg-stage {
   max-width: 92vw;
   max-height: 86vh;
   border-radius: 8px;
   cursor: grab;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   transition: transform 60ms linear;
+}
+
+#lightbox-svg-stage {
+  background: #FFFFFF;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+#lightbox-svg-stage svg {
+  display: block;
+  max-width: 86vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
 }
 
 .lightbox-close {
